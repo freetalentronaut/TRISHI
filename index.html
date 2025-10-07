@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!--
+    TRISHI — "Shine of Elegance"
+    Owner: Bhoomika Chauhan · Email: bhoomichouhan24@gmail.com · Phone/WhatsApp: +91 78788 26700
+    Brand: TRISHI · Rajasthan · Pure Silver Jewellery (925 Hallmark) · E-commerce
+    Tech: Tailwind via CDN, mobile-first, accessible, lightweight interactions
+  -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0b0b0f" />
+  <meta name="description" content="TRISHI — 925 Hallmark Pure Silver Jewellery. Shine of Elegance. Handcrafted pieces for family, with love and trust." />
+  <title>TRISHI — Shine of Elegance · 925 Pure Silver Jewellery</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ["Cinzel", "ui-serif", "Georgia", "serif"],
+            body: ["Poppins", "ui-sans-serif", "system-ui", "sans-serif"],
+            script: ["Great Vibes", "cursive"]
+          },
+          colors: {
+            midnight: "#0B0B0F",
+            onyx: "#111114",
+            coal: "#0D0D0D",
+            gold: "#F1D27A",
+            goldDeep: "#D9B45B",
+            goldSoft: "#F7E7B3",
+            silver: "#C3CBD5",
+            fog: "#A6ADB9",
+          },
+          boxShadow: {
+            soft: "0 10px 30px rgba(0,0,0,.25)",
+            gold: "0 14px 48px rgba(241,210,122,.35)",
+            ring: "0 0 0 1px rgba(241,210,122,.35), 0 10px 30px rgba(0,0,0,.3)",
+          },
+          backgroundImage: {
+            heroGrad: "radial-gradient(60% 60% at 20% 10%, rgba(241,210,122,.15), rgba(0,0,0,0) 60%), radial-gradient(60% 60% at 90% 10%, rgba(217,180,91,.15), rgba(0,0,0,0) 60%)",
+            borderGold: "linear-gradient(135deg, rgba(241,210,122,1), rgba(217,180,91,1))",
+            sheen: "linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.65) 50%, rgba(255,255,255,0) 100%)",
+          },
+          keyframes: {
+            fadeUp: { "0%": {opacity:0, transform:"translateY(14px)"}, "100%": {opacity:1, transform:"translateY(0)"} },
+            floaty: { "0%,100%": {transform:"translateY(0)"}, "50%": {transform:"translateY(-8px)"} },
+            shimmer: { "0%": {backgroundPosition:"200% 0"}, "100%": {backgroundPosition:"-200% 0"} },
+            twinkle: {
+              "0%,100%": {opacity:.5, transform:"translateY(0) scale(1)"},
+              "50%": {opacity:1, transform:"translateY(-6px) scale(1.08)"}
+            }
+          },
+          animation: {
+            fadeUp: "fadeUp .7s ease forwards",
+            floaty: "floaty 6s ease-in-out infinite",
+            shimmer: "shimmer 2.4s linear infinite",
+            twinkle: "twinkle 4.5s ease-in-out infinite",
+          },
+          borderRadius: { card: "1.25rem" }
+        }
+      }
+    }
+  </script>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Helpers -->
+  <style>
+    .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease, transform .6s ease}
+    .reveal.in{opacity:1;transform:translateY(0)}
+    .btn-shimmer{background-image:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.65) 50%,rgba(255,255,255,0) 100%);background-size:200% 100%}
+    .gradient-border{position:relative}
+    .gradient-border:before{content:"";position:absolute;inset:0;padding:1px;border-radius:inherit;background:linear-gradient(135deg,rgba(241,210,122,.9),rgba(217,180,91,.9));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+    .mask-fade{-webkit-mask-image:linear-gradient(to bottom, rgba(0,0,0,.9), rgba(0,0,0,.2));mask-image:linear-gradient(to bottom, rgba(0,0,0,.9), rgba(0,0,0,.2))}
+    .gold-text{background:linear-gradient(135deg,#F7E7B3 0%, #F1D27A 35%, #D9B45B 70%, #F7E7B3 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .spark{position:absolute;border-radius:9999px;background:radial-gradient(circle at 30% 30%, #fff, rgba(255,255,255,0) 60%), radial-gradient(circle at 70% 70%, #F7E7B3, rgba(247,231,179,0) 60%);opacity:.7;filter:blur(0.3px)}
+    .spark:nth-child(odd){animation:twinkle 6s ease-in-out infinite;}.spark:nth-child(even){animation:twinkle 5s ease-in-out infinite}
+    .scrollbar-hide::-webkit-scrollbar{display:none}.scrollbar-hide{-ms-overflow-style:none;scrollbar-width:none}
+  </style>
+</head>
+
+<body class="bg-midnight text-silver font-body antialiased selection:bg-gold/20 selection:text-gold">
+  <!-- Ambient orbs -->
+  <div class="pointer-events-none fixed -top-32 -left-28 h-[30rem] w-[30rem] rounded-full bg-gold/10 blur-3xl"></div>
+  <div class="pointer-events-none fixed -bottom-32 -right-28 h-[30rem] w-[30rem] rounded-full bg-goldDeep/10 blur-3xl"></div>
+
+  <!-- Top notice -->
+  <div class="w-full bg-onyx/80 backdrop-blur border-b border-gold/20 text-[12px]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-center gap-4">
+      <span>925 Hallmark</span><span class="hidden md:inline">•</span>
+      <span>Hypoallergenic</span><span class="hidden md:inline">•</span>
+      <span>Free shipping over ₹1,499</span>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 border-b border-gold/20 bg-midnight/80 backdrop-blur">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="h-20 flex items-center gap-4">
+        <!-- Brand -->
+        <a href="#" class="flex items-center gap-3" aria-label="TRISHI Home">
+          <img src="companylogo.png" alt="TRISHI logo" class="h-12 w-12 rounded-lg object-cover border border-gold/40 bg-onyx"/>
+          <div>
+            <p class="font-display text-2xl sm:text-3xl font-semibold leading-none gold-text">TRISHI</p>
+            <p class="text-[11px] tracking-[.25em] uppercase text-fog">Shine Of Elegance</p>
+          </div>
+        </a>
+
+        <!-- Desktop nav -->
+        <nav class="hidden md:flex items-center gap-6 text-sm ml-auto">
+          <a href="#home" class="hover:text-gold">Home</a>
+          <a href="#about" class="hover:text-gold">About</a>
+          <a href="#collections" class="hover:text-gold">Collections</a>
+          <a href="#shop" class="hover:text-gold">Shop</a>
+          <a href="#contact" class="hover:text-gold">Contact</a>
+        </nav>
+
+        <!-- Mobile menu button -->
+        <button id="menuBtn" class="ml-auto md:hidden p-2 rounded-full border border-gold/30 hover:bg-onyx" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-gold/20 bg-midnight/95">
+      <div class="max-w-7xl mx-auto px-4 py-4 grid grid-cols-2 gap-3 text-sm">
+        <a href="#home" class="py-2">Home</a>
+        <a href="#about" class="py-2">About</a>
+        <a href="#collections" class="py-2">Collections</a>
+        <a href="#shop" class="py-2">Shop</a>
+        <a href="#contact" class="py-2">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="home" class="relative overflow-hidden">
+    <div class="absolute inset-0 bg-heroGrad opacity-[.28]"></div>
+
+    <!-- floating sparkles -->
+    <div aria-hidden="true">
+      <span class="spark top-20 left-10 h-1.5 w-1.5"></span>
+      <span class="spark top-10 right-24 h-1 w-1"></span>
+      <span class="spark bottom-16 left-1/3 h-1 w-1"></span>
+      <span class="spark bottom-24 right-16 h-1.5 w-1.5"></span>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20">
+      <div class="grid md:grid-cols-2 gap-10 md:gap-16 items-center">
+        <!-- Copy -->
+        <div class="reveal">
+          <span class="inline-flex items-center gap-2 rounded-full bg-onyx/70 border border-gold/30 px-3 py-1 text-[11px] uppercase tracking-wider">
+            ✨ 925 Pure Silver · Hallmark
+          </span>
+          <h1 class="font-display text-4xl sm:text-5xl font-semibold leading-tight mt-4">
+            Elegance that <span class="gold-text">Shines</span> with Love.
+          </h1>
+          <p class="mt-4 text-fog max-w-xl text-[15px]">
+            We don’t just sell jewellery—we share love, trust and family. Discover handcrafted 925 silver pieces that glow with your story.
+          </p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href="#shop" class="relative inline-flex items-center gap-2 rounded-full bg-goldDeep text-midnight px-6 py-3 shadow-gold hover:shadow-ring transition">
+              Shop Silver Favourites
+              <span class="btn-shimmer absolute inset-0 rounded-full opacity-0 hover:opacity-100 animate-shimmer"></span>
+            </a>
+            <a href="#about" class="inline-flex items-center gap-2 rounded-full border border-gold/30 bg-onyx/60 px-6 py-3 hover:bg-onyx">
+              Our Promise
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor"/></svg>
+            </a>
+          </div>
+
+          <!-- values -->
+          <div class="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-3 text-[11px] text-silver">
+            <div class="rounded-xl border border-gold/25 bg-onyx/60 p-3 text-center">Hallmarked 925</div>
+            <div class="rounded-xl border border-gold/25 bg-onyx/60 p-3 text-center">Hypoallergenic</div>
+            <div class="rounded-xl border border-gold/25 bg-onyx/60 p-3 text-center">Handcrafted</div>
+            <div class="rounded-xl border border-gold/25 bg-onyx/60 p-3 text-center">Made with Love</div>
+          </div>
+        </div>
+
+        <!-- Visual -->
+        <div class="relative reveal">
+          <div class="rounded-3xl overflow-hidden shadow-gold gradient-border p-[1px]">
+            <div class="rounded-3xl overflow-hidden">
+              <img src="silver.webp" alt="Silver jewellery flatlay" class="w-full aspect-[4/3] object-cover"/>
+              <div class="absolute inset-0 mask-fade"></div>
+            </div>
+          </div>
+          <div class="absolute -bottom-6 left-6 right-6 bg-onyx/80 backdrop-blur rounded-2xl border border-gold/25 p-4 flex items-center gap-4">
+            <img src="jewellery.jpg" alt="Closeup" class="h-14 w-14 rounded-xl object-cover"/>
+            <div>
+              <p class="text-sm font-semibold">Gift-ready boxes</p>
+              <p class="text-xs text-fog">Free handwritten note for your family</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20">
+      <div class="grid md:grid-cols-2 gap-10 items-center">
+        <div class="reveal">
+          <h2 class="font-display text-3xl font-semibold gold-text">Our Story</h2>
+          <p class="mt-4 text-silver">
+            <span class="font-script text-2xl text-gold">TRISHI</span> grew from a belief—customers are family. We sell love to our customers; we are trust because we are humans; we love because we feel for our customers.
+          </p>
+          <p class="mt-4 text-silver">Every design is crafted for everyday grace and timeless memories, with the assurance of <strong>925 Hallmark Silver</strong>.</p>
+          <div class="mt-6 grid grid-cols-2 gap-4 text-sm">
+            <div class="rounded-2xl border border-gold/25 p-4 bg-onyx/60"><p class="font-display text-xl">🌟</p><p>Shine of Elegance</p></div>
+            <div class="rounded-2xl border border-gold/25 p-4 bg-onyx/60"><p class="font-display text-xl">🤝</p><p>Family-first Promise</p></div>
+            <div class="rounded-2xl border border-gold/25 p-4 bg-onyx/60"><p class="font-display text-xl">💎</p><p>925 Hallmark</p></div>
+            <div class="rounded-2xl border border-gold/25 p-4 bg-onyx/60"><p class="font-display text-xl">🎁</p><p>Gift-ready</p></div>
+          </div>
+        </div>
+        <div class="reveal relative">
+          <div class="rounded-3xl overflow-hidden shadow-soft">
+            <img src="https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?q=80&w=1600&auto=format&fit=crop" alt="Craftsmanship" class="w-full aspect-[4/3] object-cover"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-midnight/70 to-transparent"></div>
+          </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLLECTIONS -->
+  <section id="collections" class="relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20">
+      <div class="flex items-end justify-between gap-6">
+        <div>
+          <h3 class="font-display text-3xl font-semibold gold-text">Collections</h3>
+          <p class="mt-3 text-fog max-w-2xl">Explore rings, earrings, pendants & bangles designed to glow with your everyday elegance.</p>
+        </div>
+        <a href="#shop" class="hidden sm:inline-flex items-center gap-2 text-sm hover:text-gold">View all</a>
+      </div>
+
+      <div class="mt-8 grid grid-cols-1 md:grid-cols-4 gap-6">
+        <!-- Earrings -->
+        <a href="#shop" class="group rounded-card overflow-hidden border border-gold/25 bg-onyx/50 shadow-soft hover:shadow-gold transition reveal">
+          <img src="earrings.jpg" alt="Earrings" class="w-full aspect-[4/3] object-cover group-hover:scale-[1.04] transition duration-500"/>
+          <div class="p-5">
+            <h4 class="font-display text-lg">Earrings</h4>
+            <p class="text-sm text-fog">Studs · Drops · Hoops</p>
+          </div>
+        </a>
+
+        <!-- Rings -->
+        <a href="#shop" class="group rounded-card overflow-hidden border border-gold/25 bg-onyx/50 shadow-soft hover:shadow-gold transition reveal">
+          <img src="bracelet.png" alt="Rings" class="w-full aspect-[4/3] object-cover group-hover:scale-[1.04] transition duration-500"/>
+          <div class="p-5">
+            <h4 class="font-display text-lg">Rings</h4>
+            <p class="text-sm text-fog">Minimal · Statement · Stack</p>
+          </div>
+        </a>
+
+        <!-- Pendants -->
+        <a href="#shop" class="group rounded-card overflow-hidden border border-gold/25 bg-onyx/50 shadow-soft hover:shadow-gold transition reveal">
+          <img src="necklace.webp" alt="Pendants" class="w-full aspect-[4/3] object-cover group-hover:scale-[1.04] transition duration-500"/>
+          <div class="p-5">
+            <h4 class="font-display text-lg">Pendants</h4>
+            <p class="text-sm text-fog">Daily charms to precious motifs</p>
+          </div>
+        </a>
+
+        <!-- Bangles -->
+        <a href="#shop" class="group rounded-card overflow-hidden border border-gold/25 bg-onyx/50 shadow-soft hover:shadow-gold transition reveal">
+          <img src="bracelet.png" alt="Bangles" class="w-full aspect-[4/3] object-cover group-hover:scale-[1.04] transition duration-500"/>
+          <div class="p-5">
+            <h4 class="font-display text-lg">Bangles</h4>
+            <p class="text-sm text-fog">Classics that never fade</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHOP -->
+  <section id="shop" class="relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20">
+      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6">
+        <div>
+          <h3 class="font-display text-3xl font-semibold gold-text">Featured Pieces</h3>
+          <p class="mt-3 text-fog max-w-2xl">Handpicked 925 silver favourites — family-worthy and gift-ready.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button data-filter="all" class="chip rounded-full border border-gold/30 bg-onyx/60 px-4 py-2 text-sm hover:bg-onyx">All</button>
+          <button data-filter="rings" class="chip rounded-full border border-gold/30 bg-onyx/60 px-4 py-2 text-sm hover:bg-onyx">Rings</button>
+          <button data-filter="earrings" class="chip rounded-full border border-gold/30 bg-onyx/60 px-4 py-2 text-sm hover:bg-onyx">Earrings</button>
+          <button data-filter="pendants" class="chip rounded-full border border-gold/30 bg-onyx/60 px-4 py-2 text-sm hover:bg-onyx">Pendants</button>
+        </div>
+      </div>
+
+      <div id="grid" class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        <!-- 1 -->
+        <article class="card group rounded-card overflow-hidden border border-gold/25 bg-onyx/50 shadow-soft reveal" data-cat="rings">
+          <div class="relative">
+            <img src="ring.jpeg" alt="Silver ring" class="w-full aspect-[4/3] object-cover transition-transform duration-500 group-hover:scale-105"/>
+            <span class="absolute top-3 left-3 text-[10px] bg-goldDeep text-midnight px-2 py-1 rounded-full">New</span>
+            <button class="absolute top-3 right-3 p-2 rounded-full bg-onyx/70 border border-gold/25 shadow-soft hover:bg-onyx transition" aria-label="Wishlist">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="#D46B6B"><path d="M12 21s-8-4.434-8-10a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 5.566-8 10-8 10Z"/></svg>
+            </button>
+          </div>
+          <div class="p-5">
+            <h4 class="font-display text-base font-semibold product-name">Celeste Silver Ring</h4>
+            <p class="mt-1 text-sm text-fog">925 hallmark · adjustable</p>
+            <div class="mt-4 flex items-center justify-between">
+              <span class="font-semibold text-gold">₹1,499</span>
+              <button class="add px-4 py-2 rounded-full border border-gold/30 hover:border-gold/60 transition hover:shadow-gold">Add</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2 -->
+        <article class="card group rounded-card overflow-hidden border border-gold/25 bg-onyx/50 shadow-soft reveal" data-cat="earrings">
+          <div class="relative">
+            <img src="earrings.jpg" alt="Silver earrings" class="w-full aspect-[4/3] object-cover transition-transform duration-500 group-hover:scale-105"/>
+          </div>
+          <div class="p-5">
+            <h4 class="font-display text-base font-semibold product-name">Luna Drop Earrings</h4>
+            <p class="mt-1 text-sm text-fog">Lightweight · anti-tarnish care</p>
+            <div class="mt-4 flex items-center justify-between">
+              <span class="font-semibold text-gold">₹1,299</span>
+              <button class="add px-4 py-2 rounded-full border border-gold/30 hover:border-gold/60 transition hover:shadow-gold">Add</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3 -->
+        <article class="card group rounded-card overflow-hidden border border-gold/25 bg-onyx/50 shadow-soft reveal" data-cat="pendants">
+          <div class="relative">
+            <img src="necklace.webp" alt="Silver pendant" class="w-full aspect-[4/3] object-cover transition-transform duration-500 group-hover:scale-105"/>
+            <span class="absolute top-3 left-3 text-[10px] bg-onyx/70 border border-gold/25 text-silver px-2 py-1 rounded-full">Bestseller</span>
+          </div>
+          <div class="p-5">
+            <h4 class="font-display text-base font-semibold product-name">Aarohi Pendant</h4>
+            <p class="mt-1 text-sm text-fog">Minimal charm · everyday wear</p>
+            <div class="mt-4 flex items-center justify-between">
+              <span class="font-semibold text-gold">₹1,099</span>
+              <button class="add px-4 py-2 rounded-full border border-gold/30 hover:border-gold/60 transition hover:shadow-gold">Add</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4 -->
+        <article class="card group rounded-card overflow-hidden border border-gold/25 bg-onyx/50 shadow-soft reveal" data-cat="earrings">
+          <div class="relative">
+            <img src="earrings.jpg" alt="Hoop earrings" class="w-full aspect-[4/3] object-cover transition-transform duration-500 group-hover:scale-105"/>
+          </div>
+          <div class="p-5">
+            <h4 class="font-display text-base font-semibold product-name">Classic Hoop Set</h4>
+            <p class="mt-1 text-sm text-fog">Pair of 2 · nickel-free</p>
+            <div class="mt-4 flex items-center justify-between">
+              <span class="font-semibold text-gold">₹999</span>
+              <button class="add px-4 py-2 rounded-full border border-gold/30 hover:border-gold/60 transition hover:shadow-gold">Add</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5 -->
+        <article class="card group rounded-card overflow-hidden border border-gold/25 bg-onyx/50 shadow-soft reveal" data-cat="rings">
+          <div class="relative">
+            <img src="ring.jpeg" alt="Stack ring" class="w-full aspect-[4/3] object-cover transition-transform duration-500 group-hover:scale-105"/>
+          </div>
+          <div class="p-5">
+            <h4 class="font-display text-base font-semibold product-name">Stackable Ring Trio</h4>
+            <p class="mt-1 text-sm text-fog">Set of 3 · polished finish</p>
+            <div class="mt-4 flex items-center justify-between">
+              <span class="font-semibold text-gold">₹1,799</span>
+              <button class="add px-4 py-2 rounded-full border border-gold/30 hover:border-gold/60 transition hover:shadow-gold">Add</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 6 -->
+        <article class="card group rounded-card overflow-hidden border border-gold/25 bg-onyx/50 shadow-soft reveal" data-cat="pendants">
+          <div class="relative">
+            <img src="https://images.unsplash.com/photo-1580136579312-94651dfd596d?q=80&w=1400&auto=format&fit=crop" alt="Heart pendant" class="w-full aspect-[4/3] object-cover transition-transform duration-500 group-hover:scale-105"/>
+          </div>
+          <div class="p-5">
+            <h4 class="font-display text-base font-semibold product-name">Heartsong Pendant</h4>
+            <p class="mt-1 text-sm text-fog">Gift your person · love & trust</p>
+            <div class="mt-4 flex items-center justify-between">
+              <span class="font-semibold text-gold">₹1,249</span>
+              <button class="add px-4 py-2 rounded-full border border-gold/30 hover:border-gold/60 transition hover:shadow-gold">Add</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20">
+      <div class="text-center max-w-2xl mx-auto">
+        <h3 class="font-display text-3xl font-semibold gold-text">What our family says</h3>
+        <p class="mt-3 text-fog">Not just customers—family who wear their stories.</p>
+      </div>
+
+      <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <figure class="reveal rounded-card border border-gold/25 bg-onyx/60 p-6 shadow-soft">
+          <figcaption class="flex items-center gap-3">
+            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=400&auto=format&fit=crop" class="h-10 w-10 rounded-full object-cover" alt="Aanya"/>
+            <div><p class="text-sm font-semibold">Aanya</p><p class="text-xs text-fog">Jaipur</p></div>
+          </figcaption>
+          <blockquote class="mt-4 text-sm text-silver">“The pendant feels so personal. Loved the handwritten note!”</blockquote>
+        </figure>
+        <figure class="reveal rounded-card border border-gold/25 bg-onyx/60 p-6 shadow-soft">
+          <figcaption class="flex items-center gap-3">
+            <img src="https://images.unsplash.com/photo-1530268729831-4b0b9e170218?q=80&w=400&auto=format&fit=crop" class="h-10 w-10 rounded-full object-cover" alt="Rishi"/>
+            <div><p class="text-sm font-semibold">Rishi</p><p class="text-xs text-fog">Udaipur</p></div>
+          </figcaption>
+          <blockquote class="mt-4 text-sm text-silver">“Pure silver quality & great packaging. Mom loved it.”</blockquote>
+        </figure>
+        <figure class="reveal rounded-card border border-gold/25 bg-onyx/60 p-6 shadow-soft">
+          <figcaption class="flex items-center gap-3">
+            <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=400&auto=format&fit=crop" class="h-10 w-10 rounded-full object-cover" alt="Heena"/>
+            <div><p class="text-sm font-semibold">Heena</p><p class="text-xs text-fog">Jodhpur</p></div>
+          </figcaption>
+          <blockquote class="mt-4 text-sm text-silver">“Lightweight earrings—no irritation, perfect for daily wear.”</blockquote>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section id="newsletter" class="relative">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20 text-center rounded-card gradient-border p-[1px] reveal">
+      <div class="rounded-card bg-onyx/70 p-8">
+        <h4 class="font-display text-2xl font-semibold gold-text">Join the TRISHI circle</h4>
+        <p class="mt-3 text-fog">New drops, care tips & special gifts—straight to your inbox.</p>
+        <form class="mt-6 mx-auto max-w-md flex items-center gap-3">
+          <label for="emailNews" class="sr-only">Email</label>
+          <input id="emailNews" type="email" placeholder="you@example.com" class="w-full rounded-full border border-gold/30 bg-midnight px-4 py-3 focus:outline-none focus:ring-2 focus:ring-gold/30"/>
+          <button type="submit" class="relative rounded-full bg-goldDeep text-midnight px-6 py-3 hover:shadow-gold transition">
+            Subscribe
+            <span class="btn-shimmer absolute inset-0 rounded-full opacity-0 hover:opacity-100 animate-shimmer"></span>
+          </button>
+        </form>
+        <p class="mt-3 text-xs text-fog">Unsubscribe anytime.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="relative">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+        <!-- Info -->
+        <aside class="space-y-4 order-1 lg:order-none">
+          <a href="mailto:bhoomichouhan24@gmail.com" class="flex items-start gap-3 rounded-2xl border border-gold/25 bg-onyx/60 p-4 hover:bg-onyx transition">
+            <span class="p-2 rounded-full bg-midnight border border-gold/25">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path d="M4 6h16v12H4z"/><path d="m22 6-10 7L2 6"/></svg>
+            </span>
+            <div><p class="font-semibold">Email</p><p class="text-sm text-fog">bhoomichouhan24@gmail.com</p></div>
+          </a>
+
+          <a href="https://wa.me/917878826700" target="_blank" rel="noopener" class="flex items-start gap-3 rounded-2xl border border-gold/25 bg-onyx/60 p-4 hover:bg-onyx transition">
+            <span class="p-2 rounded-full bg-midnight border border-gold/25">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a9 9 0 0 0-7.938 13.094L3 21l4.969-1.062A9 9 0 1 0 12 3Z"/></svg>
+            </span>
+            <div><p class="font-semibold">WhatsApp</p><p class="text-sm text-fog">+91 78788 26700</p></div>
+          </a>
+
+          <div class="rounded-2xl border border-gold/25 bg-onyx/60 p-4">
+            <div class="flex items-start gap-3">
+              <span class="p-2 rounded-full bg-midnight border border-gold/25">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path d="M4 8l8-5 8 5v8l-8 5-8-5Z"/><path d="M12 22V8"/></svg>
+              </span>
+              <div><p class="font-semibold">Brand</p><p class="text-sm text-fog">TRISHI — Pure Silver Jewellery</p></div>
+            </div>
+          </div>
+
+          <div class="rounded-2xl overflow-hidden border border-gold/25 bg-onyx/60 shadow-soft">
+            <div class="w-full aspect-[4/3] md:aspect-[16/9]">
+              <img src="https://images.unsplash.com/photo-1548013146-72479768bada?q=80&w=1500&auto=format&fit=crop" alt="Rajasthan" class="h-full w-full object-cover"/>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Form -->
+        <div class="lg:col-span-2 order-2 lg:order-none">
+          <div class="rounded-2xl border border-gold/25 bg-onyx/60 p-6 sm:p-8 shadow-soft">
+            <h4 class="font-display text-2xl font-semibold gold-text">Send us a message</h4>
+            <p class="mt-2 text-fog">Tell us what you’re looking for—we’ll help you pick something truly special.</p>
+            <form class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div><label class="text-xs text-fog" for="name">Name</label><input id="name" type="text" placeholder="Your name" class="mt-1 w-full rounded-xl border border-gold/25 bg-midnight px-4 py-3 focus:outline-none focus:ring-2 focus:ring-gold/30"/></div>
+              <div><label class="text-xs text-fog" for="phone">Phone</label><input id="phone" type="tel" placeholder="Your phone" class="mt-1 w-full rounded-xl border border-gold/25 bg-midnight px-4 py-3 focus:outline-none focus:ring-2 focus:ring-gold/30"/></div>
+              <div class="md:col-span-2"><label class="text-xs text-fog" for="email2">Email</label><input id="email2" type="email" placeholder="you@example.com" class="mt-1 w-full rounded-xl border border-gold/25 bg-midnight px-4 py-3 focus:outline-none focus:ring-2 focus:ring-gold/30"/></div>
+              <div class="md:col-span-2"><label class="text-xs text-fog" for="message">Message</label><textarea id="message" placeholder="I’m looking for a ring/earring/pendant…" class="mt-1 w-full rounded-xl border border-gold/25 bg-midnight px-4 py-3 min-h-[140px] focus:outline-none focus:ring-2 focus:ring-gold/30"></textarea></div>
+              <div class="md:col-span-2 flex items-center justify-between gap-3"><p class="text-xs text-fog">By submitting, you agree to be contacted by TRISHI.</p><button type="submit" class="relative rounded-full bg-goldDeep text-midnight px-6 py-3 hover:shadow-gold transition">Send enquiry <span class="btn-shimmer absolute inset-0 rounded-full opacity-0 hover:opacity-100 animate-shimmer"></span></button></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="relative border-t border-gold/20 bg-onyx">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid md:grid-cols-4 gap-10">
+        <div>
+          <a href="#" class="inline-flex items-center gap-3">
+            <img src="companylogo.png" alt="TRISHI logo" class="h-10 w-10 rounded-lg object-cover border border-gold/40"/>
+            <span class="font-display text-xl gold-text">TRISHI</span>
+          </a>
+          <p class="mt-3 text-sm text-fog">Pure Silver Jewellery with Hallmark — crafted with love for our family of customers.</p>
+          <div class="mt-4 flex items-center gap-3 text-sm">
+            <a href="#" class="rounded-full border border-gold/25 px-3 py-2 hover:bg-midnight/70">Instagram</a>
+            <a href="#" class="rounded-full border border-gold/25 px-3 py-2 hover:bg-midnight/70">Pinterest</a>
+            <a href="#" class="rounded-full border border-gold/25 px-3 py-2 hover:bg-midnight/70">Facebook</a>
+          </div>
+        </div>
+        <div>
+          <h5 class="font-semibold">Shop</h5>
+          <ul class="mt-3 space-y-2 text-sm">
+            <li><a href="#collections" class="hover:text-gold">Earrings</a></li>
+            <li><a href="#collections" class="hover:text-gold">Rings</a></li>
+            <li><a href="#collections" class="hover:text-gold">Pendants</a></li>
+            <li><a href="#collections" class="hover:text-gold">Bangles</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5 class="font-semibold">Support</h5>
+          <ul class="mt-3 space-y-2 text-sm">
+            <li><a href="#contact" class="hover:text-gold">Shipping & Returns</a></li>
+            <li><a href="#contact" class="hover:text-gold">Care & Cleaning</a></li>
+            <li><a href="#contact" class="hover:text-gold">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5 class="font-semibold">Newsletter</h5>
+          <form class="mt-3 flex items-center gap-3">
+            <label for="email3" class="sr-only">Email</label>
+            <input id="email3" type="email" placeholder="you@example.com" class="w-full rounded-full border border-gold/25 bg-midnight px-4 py-3 focus:outline-none focus:ring-2 focus:ring-gold/30"/>
+            <button class="relative rounded-full bg-goldDeep text-midnight px-4 py-3 hover:shadow-gold transition">Join <span class="btn-shimmer absolute inset-0 rounded-full opacity-0 hover:opacity-100 animate-shimmer"></span></button>
+          </form>
+        </div>
+      </div>
+      <div class="mt-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-fog">
+        <p>© <span id="year"></span> TRISHI. All rights reserved.</p>
+        <p>Designed by <a href="https://www.talentronaut.in/" target="_blank" rel="noopener" class="underline decoration-gold/50 underline-offset-4 hover:text-gold">Talentronaut Technologies</a></p>
+      </div>
+    </div>
+  </footer>
+
+ <!-- Floating Talentronaut icon (centered) -->
+<a href="https://www.talentronaut.in/" target="_blank" rel="noopener" title="Talentronaut"
+   class="fixed bottom-6 right-6 z-[60] h-14 w-14 rounded-full border border-gold/30
+          bg-onyx/80 backdrop-blur shadow-soft hover:shadow-gold transition
+          grid place-items-center p-2 animate-floaty">
+  <img src="logo.jpg" alt="Talentronaut" class="w-full h-full object-contain" />
+  <span class="sr-only">Open Talentronaut website</span>
+</a>
+
+
+  <!-- Back to top -->
+  <button id="backToTop" aria-label="Back to top"
+          class="fixed bottom-24 right-6 z-40 h-11 w-11 rounded-full border border-gold/30 bg-onyx/80 backdrop-blur shadow-soft hover:shadow-gold transition flex items-center justify-center hidden">↑</button>
+
+  <!-- Scripts -->
+  <script>
+    // Mobile menu toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    if (menuBtn && mobileMenu) menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+
+    // Reveal on scroll
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    // Back to top
+    const backToTop = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 600) backToTop.classList.remove('hidden'); else backToTop.classList.add('hidden');
+    });
+    backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Simple filter
+    const chips = document.querySelectorAll('.chip');
+    const cards = document.querySelectorAll('#grid .card');
+    chips.forEach(chip => chip.addEventListener('click', () => {
+      const type = chip.dataset.filter || chip.getAttribute('data-filter') || chip.textContent.toLowerCase();
+      const val = chip.dataset.filter || chip.getAttribute('data-filter') || chip.textContent.toLowerCase();
+      const filter = chip.getAttribute('data-filter') || chip.dataset.filter || chip.innerText.toLowerCase();
+    }));
+    function applyFilter(type){
+      document.querySelectorAll('#grid .card').forEach(c=>{
+        const t = c.getAttribute('data-cat');
+        c.classList.toggle('hidden', !(type==='all' || t.includes(type)));
+      });
+    }
+    document.querySelectorAll('.chip').forEach(ch=>ch.addEventListener('click',()=>applyFilter(ch.dataset.filter)));
+    applyFilter('all');
+
+    // Add-to-cart feedback (visual only)
+    document.querySelectorAll('.add').forEach(btn => btn.addEventListener('click', () => {
+      btn.textContent = 'Added';
+      btn.classList.add('bg-goldDeep','text-midnight');
+      setTimeout(()=>{ btn.textContent = 'Add'; btn.classList.remove('bg-goldDeep','text-midnight'); }, 1200);
+    }));
+  </script>
+</body>
+</html>
